@@ -65,6 +65,17 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   /**
+   * Standalone output for Docker deployment.
+   *
+   * Produces `.next/standalone/` — a self-contained server bundle with only
+   * the node_modules actually required at runtime, plus a `server.js` entry
+   * point. The Dockerfile copies this directory into the production image,
+   * keeping the final layer to a few MB instead of hundreds.
+   *
+   * See: https://nextjs.org/docs/app/api-reference/config/next-config-js/output
+   */
+  output: "standalone",
+  /**
    * Cache-Control policy.
    *
    * Why this exists:
