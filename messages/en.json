@@ -42,7 +42,7 @@
   },
   "Header": {
     "dashboard": "Dashboard",
-    "inbox": "Inbox",
+    "inbox": "Conversaciones",
     "notifications": "Notifications",
     "contacts": "Contacts",
     "pipelines": "Pipelines",
