@@ -24,14 +24,40 @@ export interface MetaPhoneInfo {
 }
 
 interface MetaErrorResponse {
-  error?: { message?: string; code?: number; type?: string }
+  error?: {
+    message?: string
+    code?: number
+    type?: string
+    error_subcode?: number
+    error_user_title?: string
+    error_user_msg?: string
+    error_data?: { details?: string } | string
+  }
+}
+
+/**
+ * Meta's top-level `message` is often generic ("Invalid parameter");
+ * the actionable reason lives in error_user_title / error_user_msg /
+ * error_data.details. Append whichever of those are present.
+ */
+export function formatMetaError(error: NonNullable<MetaErrorResponse['error']>): string {
+  const details =
+    typeof error.error_data === 'string' ? error.error_data : error.error_data?.details
+  const extra = [error.error_user_title, error.error_user_msg, details]
+    .filter((s): s is string => Boolean(s && s.trim()))
+    .filter((s, i, all) => all.indexOf(s) === i && s !== error.message)
+  const base = error.message ?? 'Meta API error'
+  return extra.length > 0 ? `${base}: ${extra.join(' — ')}` : base
 }
 
 async function throwMetaError(response: Response, fallback: string): Promise<never> {
   let message = fallback
   try {
     const data = (await response.json()) as MetaErrorResponse
-    if (data.error?.message) message = data.error.message
+    if (data.error?.message) {
+      message = formatMetaError(data.error)
+      console.error('[meta-api] error response:', JSON.stringify(data.error))
+    }
   } catch {
     // response body wasn't JSON — keep the fallback
   }

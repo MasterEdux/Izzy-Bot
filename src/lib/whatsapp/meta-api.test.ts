@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   INTERACTIVE_LIMITS,
+  formatMetaError,
   sendInteractiveButtons,
   sendInteractiveList,
 } from "./meta-api";
@@ -267,3 +268,27 @@ describe("sendInteractiveList — validation", () => {
     });
   });
 });
+describe("formatMetaError", () => {
+  it("appends user-facing detail to a generic message", () => {
+    expect(
+      formatMetaError({
+        message: "Invalid parameter",
+        error_user_title: "Template name already exists",
+        error_user_msg: "Choose a different name.",
+      }),
+    ).toBe("Invalid parameter: Template name already exists — Choose a different name.")
+  })
+
+  it("uses error_data.details when present", () => {
+    expect(
+      formatMetaError({
+        message: "Invalid parameter",
+        error_data: { details: "Param name must be lowercase" },
+      }),
+    ).toBe("Invalid parameter: Param name must be lowercase")
+  })
+
+  it("returns the bare message when there is no extra detail", () => {
+    expect(formatMetaError({ message: "(#429) Rate limit" })).toBe("(#429) Rate limit")
+  })
+})
