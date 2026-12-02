@@ -272,8 +272,10 @@ export function TemplateManager() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(buildSubmitPayload()),
       });
-      const data = await res.json();
-      if (!res.ok) {
+      // A proxy/CDN error page or a missing route returns HTML, not
+      // JSON — don't let res.json() hide the real HTTP status.
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data) {
         throw new Error(
           data?.error || `${isEdit ? 'Edit' : 'Submit'} failed (HTTP ${res.status})`,
         );
@@ -306,8 +308,8 @@ export function TemplateManager() {
     setSyncing(true);
     try {
       const res = await fetch('/api/whatsapp/templates/sync', { method: 'POST' });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data) {
         throw new Error(data?.error || `Sync failed (HTTP ${res.status})`);
       }
       toast.success(
