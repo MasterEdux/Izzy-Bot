@@ -60,6 +60,13 @@
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
   },
+  "NotificationsToggle": {
+    "turnOn": "Activar notificaciones de mensajes",
+    "turnOff": "Desactivar notificaciones de mensajes",
+    "enabled": "Notificaciones activadas. Te avisaremos cuando llegue un mensaje y no estés viendo esta pestaña.",
+    "disabled": "Notificaciones desactivadas en este dispositivo.",
+    "blocked": "El navegador bloqueó las notificaciones. Permítelas desde el ícono del candado junto a la dirección del sitio y vuelve a intentarlo."
+  },
   "Dashboard": {
     "page": {
       "title": "Dashboard",
