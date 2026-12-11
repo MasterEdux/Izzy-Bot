@@ -9,6 +9,8 @@ import { runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
 import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
+import { sendPushToAccount } from '@/lib/push/send'
+import { notificationBody } from '@/lib/push/format'
 import {
   handleTemplateWebhookChange,
   isTemplateWebhookField,
@@ -701,6 +703,15 @@ async function processMessage(
   if (convError) {
     console.error('Error updating conversation:', convError)
   }
+
+  // Web Push to every device of the account that opted in. Best-effort:
+  // sendPushToAccount never throws and is a no-op without VAPID keys.
+  await sendPushToAccount(supabaseAdmin(), accountId, {
+    title: contactRecord.name || contactName || senderPhone,
+    body: notificationBody({ content_type: contentType, content_text: contentText }),
+    url: `/inbox?c=${encodeURIComponent(conversation.id)}`,
+    tag: conversation.id,
+  })
 
   // If this contact was a recent broadcast recipient, flag the reply
   // so the broadcast's `replied_count` advances (via the aggregate

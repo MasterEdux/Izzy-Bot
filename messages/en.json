@@ -63,9 +63,11 @@
   "NotificationsToggle": {
     "turnOn": "Activar notificaciones de mensajes",
     "turnOff": "Desactivar notificaciones de mensajes",
-    "enabled": "Notificaciones activadas. Te avisaremos cuando llegue un mensaje y no estés viendo esta pestaña.",
+    "enabled": "Notificaciones activadas en este dispositivo. Te avisaremos cuando llegue un mensaje, aunque el sitio esté cerrado.",
     "disabled": "Notificaciones desactivadas en este dispositivo.",
-    "blocked": "El navegador bloqueó las notificaciones. Permítelas desde el ícono del candado junto a la dirección del sitio y vuelve a intentarlo."
+    "blocked": "El navegador bloqueó las notificaciones. Permítelas en la configuración del sitio (ícono junto a la dirección) y vuelve a intentarlo.",
+    "iosInstall": "En iPhone/iPad, primero agrega el sitio a la pantalla de inicio: botón Compartir → \"Agregar a inicio\". Luego ábrelo desde ese ícono y pulsa la campana.",
+    "failed": "No se pudieron activar las notificaciones."
   },
   "Dashboard": {
     "page": {
